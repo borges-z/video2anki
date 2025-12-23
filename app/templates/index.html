@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block title %} Home {% endblock %}
+
+{% block main %}
+
+<div class="max-w-lg mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-2xl font-semibold text-center mb-6">
+        Criar Card
+    </h1>
+    <form method="POST" class="space-y-5" enctype="multipart/form-data">
+        {{ form.csrf_token() }}
+        <div>
+            <label for="titulo" class="block mb-1 text-sm font-medium text-gray-700">
+                Título do card
+            </label>
+            {{ form.titulo(class_='w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500') }}
+        </div>
+
+        <div>
+            <label for="video" class="block mb-1 text-sm font-medium text-gray-700">
+                Vídeo
+            </label>
+            {{ form.video(class_='w-full p-3 cursor-pointer border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500') }}
+        </div>
+
+        <div>
+            <label for="legenda" class="block mb-1 text-sm font-medium text-gray-700">
+                Legenda
+            </label>
+            {{ form.legenda(class_='w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500') }}
+        </div>
+
+        {{ form.submit(class_='w-full bg-blue-500 text-white p-3 rounded-md font-medium hover:bg-blue-600 transition duration-300')}}
+
+        {% for campo in form %}
+            {% for mensagem in campo.errors %}
+                <small class="text-red-500">{{ mensagem }}</small>
+            {% endfor %}
+        {% endfor %}
+
+    </form>
+</div>
+
+{% endblock %}
